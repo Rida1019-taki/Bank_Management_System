@@ -227,24 +227,24 @@ public class Main {
     static Scanner scanner = new Scanner(System.in);
     static Bank bank = new Bank("E-BANK", "Oued Zem , MA");
 
-    // ====== MÉTHODES UTILES ======
-
-    public static int readIntSafe(String message) {
+//    cette funtion pour eveter la repetion du code et pour optimiser le code et le role du code lecture seulement les nombres integer.
+    public static int LectureValeurInt(String message) {
         int value;
         while (true) {
             try {
                 System.out.print(message);
                 value = scanner.nextInt();
-                scanner.nextLine(); // nettoyer buffer
+                scanner.nextLine();
                 return value;
             } catch (InputMismatchException e) {
-                System.out.println("❌ Donner seulement les nombres.");
+                System.out.println("Donner seulement les nombres.");
                 scanner.nextLine();
             }
         }
     }
 
-    public static double readDoubleSafe(String message) {
+//    cette funtion pour eveter la repetion du code et pour optimiser le code et le role du code lecture seulement les nombres double.
+    public static double LectureValeurDouble(String message) {
         double value;
         while (true) {
             try {
@@ -253,13 +253,14 @@ public class Main {
                 scanner.nextLine();
                 return value;
             } catch (InputMismatchException e) {
-                System.out.println("❌ Donner seulement les nombres.");
+                System.out.println("Donner seulement les nombres.");
                 scanner.nextLine();
             }
         }
     }
 
-    public static String readStringSafe(String message) {
+    //    cette funtion pour eveter la repetion du code et pour optimiser le code et le role du code lecture seulement les caracter
+    public static String LectureValeurString(String message) {
         String value;
         do {
             System.out.print(message);
@@ -268,8 +269,7 @@ public class Main {
         return value;
     }
 
-    // ====== MENU ======
-
+//  menu pour utilise les fontions du projet.
     public static void menu() {
         System.out.println("\n===== MENU PRINCIPAL =====");
         System.out.println("1. Afficher les comptes.");
@@ -280,106 +280,105 @@ public class Main {
         System.out.println("6. Retirer de l’argent.");
         System.out.println("7. Supprimer un compte.");
         System.out.println("8. Compte épargne.");
-        System.out.println("9. Exporter les comptes vers Excel.");
+        System.out.println("9. Transerfer l'argent.");
+        System.out.println("10. Exporter les comptes vers Excel.");
         System.out.println("0. Quitter.");
         System.out.print("Votre choix : ");
     }
 
-    // ====== MAIN ======
-
+//  utiliser la fonction main() pour executer le code.
     public static void main(String[] args) {
 
         String choice;
-
+//  utilisation de while() pour repeter l'affichage de menu jusqu'a saisir un nombre de case exists.
         while (true) {
             menu();
             choice = scanner.nextLine();
 
             switch (choice) {
-
+//  case 1 pour afficher les comptes bancaires.
                 case "1":
                     bank.AfficherLesComptes();
                     break;
-
+//  case 2 pour ajouter un client.
                 case "2":
-                    String nom = readStringSafe("Nom Client : ");
-                    int numClient = readIntSafe("Numero Client : ");
+                    String nom = LectureValeurString("Nom Client : ");
+                    int numClient = LectureValeurInt("Numero Client : ");
                     bank.AjouterClient(new Client(nom , numClient));
                     break;
-
+//  case 3 pour cree un comptes bancaires.
                 case "3":
-                    int nc = readIntSafe("Numero Client : ");
+                    int nc = LectureValeurInt("Numero Client : ");
                     Client cl = bank.getClientByNumero(nc);
 
                     if (cl != null) {
-                        String numCompte = readStringSafe("Numero Compte : ");
-                        double solde = readDoubleSafe("Solde initial : ");
+                        String numCompte = LectureValeurString("Numero Compte : ");
+                        double solde = LectureValeurDouble("Solde initial : ");
 
                         bank.CreationDeCompteBancaire(
                                 new Account(numCompte, solde, cl)
                         );
                     } else {
-                        System.out.println("❌ Client inexistant !");
+                        System.out.println("Client inexistant !");
                     }
-
                     break;
-
+//  case 4 pour regarder le solde.
                 case "4":
-                    String ncpt = readStringSafe("Numero Compte : ");
+                    String ncpt = LectureValeurString("Numero Compte : ");
                     bank.consulterSolde(ncpt);
                     break;
-
+//  case 5 deposer l'argent.
                 case "5":
-                    String numDep = readStringSafe("Numero Compte : ");
-                    double montantDep = readDoubleSafe("Montant : ");
-                    bank.Deposer(Integer.parseInt(numDep), montantDep);
+                    String numDep = LectureValeurString("Numero Compte : ");
+                    double montantDep = LectureValeurDouble("Montant : ");
+                    bank.Deposer(numDep, montantDep);
                     break;
-
+//  case 6 pour retrait l'argent.
                 case "6":
-                    String numRet = readStringSafe("Numero Compte : ");
-                    double montantRet = readDoubleSafe("Montant : ");
-                    bank.Retrait(Integer.parseInt(numRet), montantRet);
+                    String numRet = LectureValeurString("Numero Compte : ");
+                    double montantRet = LectureValeurDouble("Montant : ");
+                    bank.Retrait(numRet, montantRet);
                     break;
-
+//  case 7 pour supprimer un compte bancaire.
                 case "7":
                     bank.supprimerUnCompte();
                     break;
-
+//  case 8 pour cree un compte epargne.
                 case "8":
-                    int nce = readIntSafe("Numero Client : ");
+                    int nce = LectureValeurInt("Numero Client : ");
                     Client ce = bank.getClientByNumero(nce);
 
                     if (ce != null) {
-                        String numE = readStringSafe("Numero Compte : ");
-                        double soldeE = readDoubleSafe("Solde initial : ");
-                        double taux = readDoubleSafe("Taux d'interet : ");
+                        String numE = LectureValeurString("Numero Compte : ");
+                        double soldeE = LectureValeurDouble("Solde initial : ");
+                        double taux = LectureValeurDouble("Taux d'interet : ");
 
                         bank.creerCompteEpargne(numE, soldeE, ce, taux);
-                        System.out.println("✅ Compte épargne créé !");
+                        System.out.println("Compte epargne cree !");
                     } else {
-                        System.out.println("❌ Client introuvable !");
+                        System.out.println("Client introuvable !");
                     }
                     break;
-
+//  case 9 pour transefer l'argent.
                 case "9":
                     System.out.println("------------------------");
-                    String source = readStringSafe("Numéro compte source : ");
-                    String destination = readStringSafe("Numéro compte destination : ");
-                    double montant = readDoubleSafe("Montant à transférer : ");
+                    String source = LectureValeurString("Numero compte source : ");
+                    String destination = LectureValeurString("Numero compte destination : ");
+                    double montant = LectureValeurDouble("Montant à transférer : ");
 
                     bank.TransferArgent(source , montant , destination);
-
                     break;
+//  case 10 pour exporter les donnes fichier excel.
                 case "10":
                     bank.exportExcel();
                     break;
-
+//  case 0 pour fin de boucle while().
                 case "0":
-                    System.out.println("Au revoir 👋");
+                    System.out.println("Au revoir");
                     return;
-
+//  default pour cree un chois n'est pas exists dans menu.
                 default:
-                    System.out.println("❌ Choix invalide !");
+                    System.out.println("Choix invalide !");
             }
         }
     }

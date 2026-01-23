@@ -25,38 +25,6 @@ public class Bank {
         this.account = new ArrayList<>();
     }
 
-    public String getNomDeBank() {
-        return nomDeBank;
-    }
-
-    public void setNomDeBank(String nomDeBank) {
-        this.nomDeBank = nomDeBank;
-    }
-
-    public String getAdress() {
-        return adress;
-    }
-
-    public void setAdress(String adress) {
-        this.adress = adress;
-    }
-
-    public List<Client> getClient() {
-        return client;
-    }
-
-    public void setClient(List<Client> client) {
-        this.client = client;
-    }
-
-    public List<Account> getAccount() {
-        return account;
-    }
-
-    public void setAccount(List<Account> account) {
-        this.account = account;
-    }
-
     public void AfficherLesComptes(){
         if (account.isEmpty()){
             System.out.println("Aucun Compte bancaire.");
@@ -99,7 +67,7 @@ public class Bank {
     }
 
 
-    public void Deposer(int accNum, double montant) {
+    public void Deposer(String accNum, double montant) {
         for (Account a : account) {
             if (a.getNbAccount().equals(accNum)) {
                 if (montant > 0){
@@ -117,7 +85,7 @@ public class Bank {
         }
 
     }
-    public void Retrait(int accNum, double montant) {
+    public void Retrait(String accNum, double montant) {
         for (Account a : account) {
             if (a.getNbAccount().equals(accNum)) {
                 if (montant > 0 && montant < a.getSolde()){
@@ -166,9 +134,8 @@ public class Bank {
         Sheet sheet = workbook.createSheet("Comptes");
         Row header = sheet.createRow(0);
         header.createCell(0).setCellValue("Numero Compte");
-        header.createCell(1).setCellValue("Nom");
-        header.createCell(2).setCellValue("Prenom");
-        header.createCell(3).setCellValue("Solde");
+        header.createCell(1).setCellValue("Nom Complet");
+        header.createCell(2).setCellValue("Solde");
 
         int rowNum = 1;
 
@@ -192,7 +159,7 @@ public class Bank {
             e.printStackTrace();
         }
 
-        System.out.println("Export Excel terminé avec succès !");
+        System.out.println("Export Excel termine avec succes !");
     }
 
     public void TransferArgent(String numCompte , double montant , String numCompteDistination){
