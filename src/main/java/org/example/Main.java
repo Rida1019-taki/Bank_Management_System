@@ -227,7 +227,6 @@ public class Main {
     static Scanner scanner = new Scanner(System.in);
     static Bank bank = new Bank("E-BANK", "Oued Zem , MA");
 
-//    cette funtion pour eveter la repetion du code et pour optimiser le code et le role du code lecture seulement les nombres integer.
     public static int LectureValeurInt(String message) {
         int value;
         while (true) {
@@ -243,7 +242,6 @@ public class Main {
         }
     }
 
-//    cette funtion pour eveter la repetion du code et pour optimiser le code et le role du code lecture seulement les nombres double.
     public static double LectureValeurDouble(String message) {
         double value;
         while (true) {
@@ -259,7 +257,6 @@ public class Main {
         }
     }
 
-    //    cette funtion pour eveter la repetion du code et pour optimiser le code et le role du code lecture seulement les caracter
     public static String LectureValeurString(String message) {
         String value;
         do {
@@ -269,7 +266,7 @@ public class Main {
         return value;
     }
 
-//  menu pour utilise les fontions du projet.
+
     public static void menu() {
         System.out.println("\n===== MENU PRINCIPAL =====");
         System.out.println("1. Afficher les comptes.");
@@ -286,27 +283,27 @@ public class Main {
         System.out.print("Votre choix : ");
     }
 
-//  utiliser la fonction main() pour executer le code.
+
     public static void main(String[] args) {
 
         String choice;
-//  utilisation de while() pour repeter l'affichage de menu jusqu'a saisir un nombre de case exists.
+
         while (true) {
             menu();
             choice = scanner.nextLine();
 
             switch (choice) {
-//  case 1 pour afficher les comptes bancaires.
+
                 case "1":
                     bank.AfficherLesComptes();
                     break;
-//  case 2 pour ajouter un client.
+
                 case "2":
                     String nom = LectureValeurString("Nom Client : ");
                     int numClient = LectureValeurInt("Numero Client : ");
                     bank.AjouterClient(new Client(nom , numClient));
                     break;
-//  case 3 pour cree un comptes bancaires.
+
                 case "3":
                     int nc = LectureValeurInt("Numero Client : ");
                     Client cl = bank.getClientByNumero(nc);
@@ -322,28 +319,28 @@ public class Main {
                         System.out.println("Client inexistant !");
                     }
                     break;
-//  case 4 pour regarder le solde.
+
                 case "4":
                     String ncpt = LectureValeurString("Numero Compte : ");
                     bank.consulterSolde(ncpt);
                     break;
-//  case 5 deposer l'argent.
+
                 case "5":
                     String numDep = LectureValeurString("Numero Compte : ");
                     double montantDep = LectureValeurDouble("Montant : ");
                     bank.Deposer(numDep, montantDep);
                     break;
-//  case 6 pour retrait l'argent.
+
                 case "6":
                     String numRet = LectureValeurString("Numero Compte : ");
                     double montantRet = LectureValeurDouble("Montant : ");
                     bank.Retrait(numRet, montantRet);
                     break;
-//  case 7 pour supprimer un compte bancaire.
+
                 case "7":
                     bank.supprimerUnCompte();
                     break;
-//  case 8 pour cree un compte epargne.
+
                 case "8":
                     int nce = LectureValeurInt("Numero Client : ");
                     Client ce = bank.getClientByNumero(nce);
@@ -359,7 +356,7 @@ public class Main {
                         System.out.println("Client introuvable !");
                     }
                     break;
-//  case 9 pour transefer l'argent.
+
                 case "9":
                     System.out.println("------------------------");
                     String source = LectureValeurString("Numero compte source : ");
@@ -368,15 +365,15 @@ public class Main {
 
                     bank.TransferArgent(source , montant , destination);
                     break;
-//  case 10 pour exporter les donnes fichier excel.
+
                 case "10":
                     bank.exportExcel();
                     break;
-//  case 0 pour fin de boucle while().
+
                 case "0":
                     System.out.println("Au revoir");
                     return;
-//  default pour cree un chois n'est pas exists dans menu.
+
                 default:
                     System.out.println("Choix invalide !");
             }
